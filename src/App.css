@@ -1,0 +1,114 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  width:95%;
+  max-width:1000px;
+  text-align:center;
+  padding:30px;
+}
+
+.title{
+  color:white;
+  font-size:3rem;
+  margin-bottom:20px;
+  text-shadow:0 0 20px cyan;
+}
+
+.stats{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  margin-bottom:20px;
+}
+
+.stats div{
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(15px);
+  padding:12px 25px;
+  border-radius:15px;
+  color:white;
+}
+
+.restart{
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#06b6d4;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  margin-bottom:25px;
+  transition:.3s;
+}
+
+.restart:hover{
+  transform:scale(1.05);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.card{
+  position:relative;
+  height:120px;
+  perspective:1000px;
+}
+
+.card-inner{
+  width:100%;
+  height:100%;
+  position:absolute;
+  transition:transform .6s;
+  transform-style:preserve-3d;
+}
+
+.card.flipped .card-inner{
+  transform:rotateY(180deg);
+}
+
+.front,
+.back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:20px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:45px;
+  backface-visibility:hidden;
+}
+
+.back{
+  background:rgba(255,255,255,.08);
+  backdrop-filter:blur(12px);
+  color:white;
+  border:1px solid rgba(255,255,255,.2);
+}
+
+.front{
+  background:white;
+  transform:rotateY(180deg);
+}
+
+.winner{
+  margin-top:20px;
+  color:white;
+  font-size:24px;
+}
